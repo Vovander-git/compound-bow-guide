@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Схема сборки и тетивы — Блочный лук MakerWorld #1140708</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+    }
+    html.dark {
+      --background: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    }
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -32;
+      }
+    }
+    .flow-active {
+      stroke-dasharray: 10 6;
+      animation: dashFlow 0.9s linear infinite;
+    }
+    .layer-dim {
+      opacity: 0.16;
+      transition: opacity 0.25s ease, filter 0.25s ease;
+    }
+    .layer-normal {
+      opacity: 1;
+      transition: opacity 0.25s ease, filter 0.25s ease;
+    }
+    .step-btn {
+      transition: all 0.15s ease;
+    }
+    .step-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+  </style>
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen transition-colors duration-200">
+  <div class="max-w-6xl mx-auto px-4 py-5 space-y-5">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-1">
+          <a href="https://makerworld.com/ru/models/1140708-compound-bow#profileId-1143034" target="_blank" rel="noopener" class="hover:underline">MakerWorld #1140708</a>
+          <span>•</span>
+          <span>Инструкция для людей</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+          Как натянуть тетиву на блочный лук
+        </h1>
+        <p class="text-sm text-[var(--muted-foreground)] mt-1">
+          Главный секрет: здесь <strong class="text-[var(--foreground)]">3 отдельные верёвки</strong>, а не одна. Нажимай на шаги ниже — схема подсветит, куда тянуть каждый шнур.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs shrink-0">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)]">
+          <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Трос №1 (синий)
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)]">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Трос №2 (зелёный)
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)]">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> Основная тетива (красная)
+        </span>
+        <button id="themeToggle" type="button" title="Переключить тему" class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">
+          🌓 Тема
+        </button>
+      </div>
+    </header>
+
+    <!-- Step Selector Bar -->
+    <nav class="flex gap-2 overflow-x-auto pb-1 whitespace-nowrap" aria-label="Шаги сборки">
+      <button class="step-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer" data-step="all" data-active="true">
+        Всё целиком
+      </button>
+      <button class="step-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer" data-step="1" data-active="false">
+        Шаг 1 · Блоки и ролики
+      </button>
+      <button class="step-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer" data-step="2" data-active="false">
+        Шаг 2 · Синий трос №1
+      </button>
+      <button class="step-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer" data-step="3" data-active="false">
+        Шаг 3 · Зелёный трос №2
+      </button>
+      <button class="step-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer" data-step="4" data-active="false">
+        Шаг 4 · Красная тетива
+      </button>
+    </nav>
+
+    <!-- Main 2-Column Infographic Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Left: Full Bow Interactive SVG Diagram -->
+      <section class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-2 px-1">
+          <h2 class="text-sm font-semibold">Общая схема прокладки (вид сбоку)</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">← Стрела летит влево</span>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <svg id="bowSvg" viewBox="0 0 600 720" class="w-full h-auto min-w-[340px] max-h-[760px] mx-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrowGray" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.6" />
+              </marker>
+            </defs>
+
+            <!-- Center reference line -->
+            <line x1="20" y1="360" x2="580" y2="360" stroke="currentColor" stroke-opacity="0.07" stroke-dasharray="4 4" />
+
+            <!-- ==================== LAYER: BOW FRAME (Riser + Limbs) ==================== -->
+            <g id="layer-frame" class="layer-normal">
+              <!-- Top Limb (pair of split limbs) -->
+              <path d="M 148 212 C 175 152, 232 115, 315 98" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="20" stroke-linecap="round" />
+              <path d="M 148 212 C 175 152, 232 115, 315 98" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 4" />
+
+              <!-- Bottom Limb (pair of split limbs) -->
+              <path d="M 148 508 C 175 568, 232 605, 315 622" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="20" stroke-linecap="round" />
+              <path d="M 148 508 C 175 568, 232 605, 315 622" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 4" />
+
+              <!-- Riser -->
+              <path d="M 135 198 L 165 205 L 178 268 L 178 452 L 165 515 L 135 522 L 122 505 L 136 440 L 126 392 L 136 368 L 136 255 L 122 215 Z"
+                    fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-opacity="0.65" stroke-width="2.5" stroke-linejoin="round" />
+
+              <!-- Sight Window Cutout -->
+              <rect x="142" y="268" width="28" height="94" rx="5" fill="var(--card)" stroke="currentColor" stroke-opacity="0.55" stroke-width="2" />
+              <!-- Crosshair Sight -->
+              <circle cx="156" cy="296" r="10" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5" />
+              <line x1="146" y1="296" x2="166" y2="296" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2" />
+              <line x1="156" y1="286" x2="156" y2="306" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2" />
+              <!-- Arrow Rest -->
+              <path d="M 145 360 L 166 355 L 166 361 Z" fill="currentColor" fill-opacity="0.5" />
+
+              <!-- Grip Contour -->
+              <path d="M 136 378 C 152 388, 152 432, 136 444" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round" />
+              <text x="116" y="416" text-anchor="end" font-size="12" fill="var(--muted-foreground)">Рукоятка</text>
+              <text x="116" y="316" text-anchor="end" font-size="12" fill="var(--muted-foreground)">Окно</text>
+              <text x="116" y="331" text-anchor="end" font-size="12" fill="var(--muted-foreground)">прицела</text>
+              <text x="172" y="142" text-anchor="end" font-size="12" fill="var(--muted-foreground)">Верхние плечи</text>
+              <text x="172" y="586" text-anchor="end" font-size="12" fill="var(--muted-foreground)">Нижние плечи</text>
+
+              <!-- Limb Pocket Pins -->
+              <circle cx="148" cy="212" r="5" fill="var(--card)" stroke="currentColor" stroke-opacity="0.7" stroke-width="2" />
+              <circle cx="148" cy="508" r="5" fill="var(--card)" stroke="currentColor" stroke-opacity="0.7" stroke-width="2" />
+
+              <!-- Arrow flight path -->
+              <line x1="382" y1="358" x2="48" y2="358" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrowGray)" />
+              <text x="72" y="349" font-size="12" fill="var(--muted-foreground)">Стрела</text>
+            </g>
+
+            <!-- ==================== LAYER 1: CAMS & ROLLERS (Step 1) ==================== -->
+            <g id="layer-cams" class="layer-normal">
+              <!-- Left Roller Arm (Blue Cable) -->
+              <rect x="176" y="314" width="84" height="10" rx="4" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" />
+              <circle cx="256" cy="319" r="12" fill="var(--card)" stroke="#3b82f6" stroke-width="2.5" />
+              <circle cx="256" cy="319" r="4" fill="#3b82f6" />
+
+              <!-- Right Roller Arm (Green Cable) -->
+              <rect x="176" y="392" width="104" height="10" rx="4" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" />
+              <circle cx="276" cy="397" r="12" fill="var(--card)" stroke="#10b981" stroke-width="2.5" />
+              <circle cx="276" cy="397" r="4" fill="#10b981" />
+
+              <text x="242" y="298" text-anchor="end" font-size="12" font-weight="600" fill="#3b82f6">Ролик Л (слева)</text>
+              <text x="262" y="424" text-anchor="end" font-size="12" font-weight="600" fill="#10b981">Ролик П (справа)</text>
+              <text x="240" y="440" text-anchor="end" font-size="12" fill="var(--muted-foreground)">(в реале оба по бокам окна)</text>
+
+              <!-- TOP CAM -->
+              <g id="top-cam">
+                <circle cx="332" cy="98" r="56" fill="var(--card)" stroke="currentColor" stroke-opacity="0.7" stroke-width="3" />
+                <circle cx="332" cy="98" r="50" fill="none" stroke="#ef4444" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="4 3" />
+                <circle cx="312" cy="112" r="24" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-width="2.5" />
+                <circle cx="297" cy="105" r="4.5" fill="#10b981" />
+                <circle cx="315" cy="98" r="7" fill="var(--card)" stroke="currentColor" stroke-width="2.5" />
+                <circle cx="315" cy="98" r="2.5" fill="currentColor" />
+                <circle cx="372" cy="59" r="5" fill="#ef4444" stroke="var(--card)" stroke-width="1.5" />
+                <text x="332" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">ВЕРХНИЙ БЛОК</text>
+              </g>
+
+              <!-- BOTTOM CAM -->
+              <g id="bottom-cam">
+                <circle cx="332" cy="622" r="56" fill="var(--card)" stroke="currentColor" stroke-opacity="0.7" stroke-width="3" />
+                <circle cx="332" cy="622" r="50" fill="none" stroke="#ef4444" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="4 3" />
+                <circle cx="312" cy="608" r="24" fill="#3b82f6" fill-opacity="0.16" stroke="#3b82f6" stroke-width="2.5" />
+                <circle cx="297" cy="615" r="4.5" fill="#3b82f6" />
+                <circle cx="315" cy="622" r="7" fill="var(--card)" stroke="currentColor" stroke-width="2.5" />
+                <circle cx="315" cy="622" r="2.5" fill="currentColor" />
+                <circle cx="372" cy="661" r="5" fill="#ef4444" stroke="var(--card)" stroke-width="1.5" />
+                <text x="332" y="704" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">НИЖНИЙ БЛОК (зеркальный)</text>
+              </g>
+            </g>
+
+            <!-- ==================== LAYER 2: BLUE CABLE #1 ==================== -->
+            <g id="layer-cable1" class="layer-normal">
+              <path d="M 308 98 L 288 188 M 322 98 L 288 188" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round" />
+              <circle cx="288" cy="188" r="4.5" fill="#3b82f6" />
+              <path id="path-cable1" d="M 288 188 L 268 319 L 288 608 A 24 24 0 0 0 297 615"
+                    fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+              <g transform="translate(260, 148)">
+                <rect x="-54" y="-12" width="74" height="22" rx="6" fill="#3b82f6" />
+                <text x="-17" y="3" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Y-рогатка</text>
+              </g>
+              <circle cx="315" cy="98" r="11" fill="#3b82f6" class="badge-c1" opacity="0" />
+              <text x="315" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" class="badge-c1" opacity="0">1</text>
+
+              <circle cx="256" cy="319" r="11" fill="#3b82f6" class="badge-c1" opacity="0" />
+              <text x="256" y="323" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" class="badge-c1" opacity="0">2</text>
+
+              <circle cx="297" cy="615" r="11" fill="#3b82f6" class="badge-c1" opacity="0" />
+              <text x="297" y="619" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" class="badge-c1" opacity="0">3</text>
+            </g>
+
+            <!-- ==================== LAYER 3: GREEN CABLE #2 ==================== -->
+            <g id="layer-cable2" class="layer-normal">
+              <path d="M 308 622 L 308 532 M 322 622 L 308 532" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" />
+              <circle cx="308" cy="532" r="4.5" fill="#10b981" />
+              <path id="path-cable2" d="M 308 532 L 288 397 L 288 112 A 24 24 0 0 1 297 105"
+                    fill="none" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+              <g transform="translate(362, 545)">
+                <rect x="-36" y="-12" width="74" height="22" rx="6" fill="#10b981" />
+                <text x="1" y="3" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Y-рогатка</text>
+              </g>
+
+              <circle cx="315" cy="622" r="11" fill="#10b981" class="badge-c2" opacity="0" />
+              <text x="315" y="626" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" class="badge-c2" opacity="0">1</text>
+
+              <circle cx="276" cy="397" r="11" fill="#10b981" class="badge-c2" opacity="0" />
+              <text x="276" y="401" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" class="badge-c2" opacity="0">2</text>
+
+              <circle cx="297" cy="105" r="11" fill="#10b981" class="badge-c2" opacity="0" />
+              <text x="297" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" class="badge-c2" opacity="0">3</text>
+            </g>
+
+            <!-- ==================== LAYER 4: RED MAIN BOWSTRING ==================== -->
+            <g id="layer-main" class="layer-normal">
+              <path id="path-main" d="M 372 59 A 56 56 0 0 1 388 98 L 388 622 A 56 56 0 0 1 372 661"
+                    fill="none" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round" />
+              <line x1="392" y1="104" x2="392" y2="616" stroke="#ef4444" stroke-opacity="0.45" stroke-width="1.5" />
+
+              <!-- Peep Sight -->
+              <circle cx="389" cy="252" r="8" fill="var(--card)" stroke="#ef4444" stroke-width="2.5" />
+              <circle cx="389" cy="252" r="2.5" fill="#ef4444" />
+              <line x1="402" y1="252" x2="424" y2="252" stroke="#ef4444" stroke-width="1.5" />
+              <text x="430" y="250" font-size="12" font-weight="600" fill="var(--foreground)">Пип-сайт (глазок)</text>
+              <text x="430" y="265" font-size="12" fill="var(--muted-foreground)">между 2 нитями</text>
+
+              <!-- Finger Saver 1 -->
+              <rect x="382" y="314" width="14" height="24" rx="5" fill="#ef4444" />
+              <line x1="402" y1="326" x2="424" y2="326" stroke="#ef4444" stroke-width="1.5" />
+              <text x="430" y="330" font-size="12" font-weight="600" fill="var(--foreground)">Напальчник 1</text>
+
+              <!-- Nocking Point -->
+              <circle cx="389" cy="358" r="5" fill="var(--foreground)" />
+              <line x1="402" y1="358" x2="424" y2="358" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" />
+              <text x="430" y="362" font-size="12" font-weight="700" fill="var(--foreground)">Сюда стрелу</text>
+
+              <!-- Finger Saver 2 -->
+              <rect x="382" y="378" width="14" height="24" rx="5" fill="#ef4444" />
+              <line x1="402" y1="390" x2="424" y2="390" stroke="#ef4444" stroke-width="1.5" />
+              <text x="430" y="394" font-size="12" font-weight="600" fill="var(--foreground)">Напальчник 2</text>
+
+              <!-- Top & Bottom Anchor labels -->
+              <line x1="378" y1="59" x2="424" y2="59" stroke="#ef4444" stroke-width="1.5" />
+              <text x="430" y="57" font-size="12" font-weight="600" fill="#ef4444">Штифт в прорези</text>
+              <text x="430" y="72" font-size="12" fill="var(--muted-foreground)">(внешний обод)</text>
+
+              <line x1="378" y1="661" x2="424" y2="661" stroke="#ef4444" stroke-width="1.5" />
+              <text x="430" y="659" font-size="12" font-weight="600" fill="#ef4444">Штифт в прорези</text>
+              <text x="430" y="674" font-size="12" fill="var(--muted-foreground)">(внешний обод)</text>
+
+              <text x="430" y="160" font-size="13" font-weight="700" fill="#ef4444">ОСНОВНАЯ ТЕТИВА</text>
+              <text x="430" y="176" font-size="12" fill="var(--muted-foreground)">Сложи шнур вдвое (2 нити)</text>
+              <text x="430" y="191" font-size="12" fill="var(--muted-foreground)">Тянешь именно за неё!</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Right Column -->
+      <aside class="lg:col-span-5 space-y-4">
+
+        <!-- Dynamic Step Instruction Card -->
+        <div id="stepCard" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 shadow-sm">
+        </div>
+
+        <!-- Close-up A: How the Eccentric Cam Works -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm">
+          <h3 class="text-sm font-bold mb-1">Крупный план А · Как устроен блок</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mb-3">
+            На каждом блоке <strong class="text-[var(--foreground)]">2 разные канавки</strong>. Не перепутай их!
+          </p>
+          <svg viewBox="0 0 380 175" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="95" cy="92" r="68" fill="var(--background)" stroke="currentColor" stroke-opacity="0.65" stroke-width="3" />
+            <circle cx="95" cy="92" r="61" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 4" />
+            <circle cx="145" cy="46" r="6" fill="#ef4444" />
+
+            <circle cx="74" cy="106" r="28" fill="#3b82f6" fill-opacity="0.16" stroke="#3b82f6" stroke-width="2.5" />
+            <circle cx="56" cy="98" r="5" fill="#3b82f6" />
+
+            <circle cx="80" cy="92" r="8" fill="var(--card)" stroke="currentColor" stroke-width="2.5" />
+
+            <line x1="151" y1="46" x2="188" y2="30" stroke="#ef4444" stroke-width="1.8" />
+            <text x="194" y="28" font-size="12" font-weight="700" fill="#ef4444">1. Большая внешняя канавка</text>
+            <text x="194" y="43" font-size="12" fill="var(--muted-foreground)">Сюда — КРАСНАЯ тетива</text>
+            <text x="194" y="58" font-size="12" fill="var(--muted-foreground)">(вяжется за штифт в прорези)</text>
+
+            <line x1="94" y1="124" x2="188" y2="108" stroke="#3b82f6" stroke-width="1.8" />
+            <text x="194" y="106" font-size="12" font-weight="700" fill="#3b82f6">2. Малый эксцентрик сбоку</text>
+            <text x="194" y="121" font-size="12" fill="var(--muted-foreground)">Сюда — СИНИЙ или ЗЕЛЁНЫЙ</text>
+            <text x="194" y="136" font-size="12" fill="var(--muted-foreground)">трос с противоположного конца</text>
+
+            <line x1="80" y1="92" x2="188" y2="162" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="3 3" />
+            <text x="194" y="166" font-size="12" fill="var(--foreground)">Ось блока (держит Y-рогатку)</text>
+          </svg>
+        </div>
+
+        <!-- Close-up B: Y-Yoke Front View -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm">
+          <h3 class="text-sm font-bold mb-1">Крупный план Б · Что такое Y-рогатка</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mb-3">
+            Вид <strong class="text-[var(--foreground)]">спереди</strong> на конец плеч. Рогатка тянет ось с двух сторон, чтобы блок не перекашивало.
+          </p>
+          <svg viewBox="0 0 380 165" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="40" y="34" width="150" height="12" rx="6" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-opacity="0.7" stroke-width="2" />
+            <rect x="65" y="14" width="16" height="52" rx="4" fill="var(--background)" stroke="currentColor" stroke-opacity="0.7" stroke-width="2" />
+            <rect x="149" y="14" width="16" height="52" rx="4" fill="var(--background)" stroke="currentColor" stroke-opacity="0.7" stroke-width="2" />
+            <rect x="108" y="8" width="14" height="64" rx="4" fill="currentColor" fill-opacity="0.45" />
+
+            <path d="M 52 40 L 115 112 L 178 40" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="115" y1="112" x2="115" y2="156" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" />
+            <circle cx="52" cy="40" r="5" fill="#3b82f6" />
+            <circle cx="178" cy="40" r="5" fill="#3b82f6" />
+            <circle cx="115" cy="112" r="6" fill="#3b82f6" stroke="var(--card)" stroke-width="2" />
+
+            <text x="206" y="28" font-size="12" font-weight="600" fill="var(--foreground)">Плечо · Блок · Плечо</text>
+            <text x="206" y="45" font-size="12" fill="var(--muted-foreground)">Петли вяжутся на концы оси</text>
+            <text x="206" y="60" font-size="12" fill="var(--muted-foreground)">снаружи от плеч</text>
+
+            <line x1="124" y1="112" x2="200" y2="112" stroke="#3b82f6" stroke-width="1.5" />
+            <text x="206" y="108" font-size="12" font-weight="700" fill="#3b82f6">Узел сведения (~1/3 пути)</text>
+            <text x="206" y="124" font-size="12" fill="var(--muted-foreground)">Дальше идёт 1 одинарный</text>
+            <text x="206" y="139" font-size="12" fill="var(--muted-foreground)">трос через боковой ролик</text>
+          </svg>
+        </div>
+
+      </aside>
+    </div>
+
+    <!-- Bottom Safety & Pro-Tips Strip -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+      <div class="bg-[var(--card)] border border-red-500/40 rounded-xl p-3.5 shadow-sm">
+        <div class="text-xs font-bold text-red-500 uppercase tracking-wide mb-1">⛔ Никаких холостых!</div>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+          Никогда не отпускай тетиву без стрелы. Вся энергия уйдёт в пластик — плечи или блоки лопнут с первого раза.
+        </p>
+      </div>
+      <div class="bg-[var(--card)] border border-amber-500/40 rounded-xl p-3.5 shadow-sm">
+        <div class="text-xs font-bold text-amber-500 uppercase tracking-wide mb-1">⚠️ Не перетягивай тросы</div>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+          Не пытайся сделать лук мощнее, укорачивая синий и зелёный тросы. Автор сломал так несколько прототипов. Норма — ~4.5 кг.
+        </p>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 shadow-sm">
+        <div class="text-xs font-bold text-[var(--foreground)] uppercase tracking-wide mb-1">⚖️ Симметрия = всё</div>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+          Синий и зелёный тросы должны быть строго одинаковой длины, чтобы оба блока стояли под одним углом и крутились синхронно.
+        </p>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 shadow-sm">
+        <div class="text-xs font-bold text-[var(--foreground)] uppercase tracking-wide mb-1">🎯 Стрелы и изолента</div>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+          Узлы и напальчники фиксируй изолентой. Стрелы бери покупные фиберглассовые 28–30" (6 мм) — печатные ломаются при выпуске.
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const STEPS = {
+      all: {
+        badge: 'ОБЗОР',
+        badgeClass: 'bg-[var(--primary)] text-[var(--primary-foreground)]',
+        title: 'Порядок действий за 4 шага',
+        bullets: [
+          '<strong>1. Проверь железо:</strong> блоки стоят зеркально (малые эксцентрики смотрят в разные стороны), оба боковых ролика прикручены к окну.',
+          '<strong>2. Сначала ставь <span class="text-blue-500">синий</span> и <span class="text-emerald-500">зелёный</span> тросы:</strong> они создают лёгкий преднатяг плеч.',
+          '<strong>3. Последней ставь <span class="text-red-500">красную</span> тетиву:</strong> двойной шнур по большим внешним канавкам, с напальчниками и глазком.',
+          '<strong>4. Проверь симметрию:</strong> при плавном натяжении оба блока должны поворачиваться одновременно.'
+        ],
+        tip: 'Нажми на кнопки «Шаг 1–4» сверху, чтобы подсветить каждый шнур отдельно.'
+      },
+      1: {
+        badge: 'ШАГ 1 ИЗ 4',
+        badgeClass: 'bg-slate-500 text-white',
+        title: 'Проверь ориентацию блоков и роликов',
+        bullets: [
+          'Установи верхний и нижний блоки между парными плечами на оси с шайбами и стопорными кольцами.',
+          '<strong>Главное правило зеркальности:</strong> у верхнего блока малый эксцентрик смотрит в одну сторону (например, вправо), а у нижнего — в противоположную (влево).',
+          'Прикрути слева и справа от окна рукоятки 2 планки с маленькими роликами — они разводят тросы по бокам, чтобы стрела пролетала свободно.'
+        ],
+        tip: 'Если ролики-отводы покажутся коротковаты и трос будет касаться кисти — планки можно чуть удлинить (известный нюанс модели).'
+      },
+      2: {
+        badge: 'ШАГ 2 ИЗ 4 · СИНИЙ',
+        badgeClass: 'bg-blue-500 text-white',
+        title: 'Натяни вспомогательный трос №1 (Синий)',
+        bullets: [
+          '<strong>① Старт (Верх):</strong> сделай Y-рогатку и привяжи её за <em>оба конца оси верхнего блока</em> (снаружи от плеч).',
+          '<strong>② Середина:</strong> примерно на трети пути вниз свяжи две ветки в один шнур и проведи его по <em>наружной канавке левого ролика</em> на рукоятке.',
+          '<strong>③ Финиш (Низ):</strong> заведи шнур в канавку <em>малого эксцентрика нижнего блока</em> и завяжи в его отверстии/вырезе.'
+        ],
+        tip: 'Не затягивай до упора! Плечи должны быть лишь слегка поджаты.'
+      },
+      3: {
+        badge: 'ШАГ 3 ИЗ 4 · ЗЕЛЁНЫЙ',
+        badgeClass: 'bg-emerald-500 text-white',
+        title: 'Натяни вспомогательный трос №2 (Зелёный)',
+        bullets: [
+          '<strong>① Старт (Низ):</strong> полностью зеркально — привяжи Y-рогатку за <em>оба конца оси нижнего блока</em>.',
+          '<strong>② Середина:</strong> на трети пути вверх соедини в один шнур и проведи через <em>противоположный (правый) ролик</em> на рукоятке.',
+          '<strong>③ Финиш (Верх):</strong> уложи шнур в канавку <em>малого эксцентрика верхнего блока</em> и зафиксируй в его вырезе.'
+        ],
+        tip: 'Оба троса должны быть одинаковой длины и натянуты одинаково — проверь, чтобы верхний и нижний блоки стояли симметрично.'
+      },
+      4: {
+        badge: 'ШАГ 4 ИЗ 4 · КРАСНЫЙ',
+        badgeClass: 'bg-red-500 text-white',
+        title: 'Поставь основную тетиву (Красная)',
+        bullets: [
+          'Сложи шнур 1 мм <strong>вдвое (в 2 нити)</strong> — так прочнее и удобно ставить глазок.',
+          '<strong>Верх:</strong> привяжи к штифту в прорези на <em>внешнем ободе верхнего блока</em>, уложи в большую внешнюю канавку и веди вниз.',
+          '<strong>Фурнитура (ДО завязки низа!):</strong> надень 2 напальчника (выше и ниже места стрелы) и вставь пип-сайт между двумя нитями, зафиксируй изолентой.',
+          '<strong>Низ:</strong> уложи в большую внешнюю канавку нижнего блока и завяжи на штифте в его прорези так, чтобы тетива не провисала.'
+        ],
+        tip: 'Готово! Плавно потяни тетиву на 5–10 см (не отпуская!) и убедись, что оба блока вращаются синхронно и нигде ничего не трёт.'
+      }
+    };
+
+    const buttons = document.querySelectorAll('.step-btn');
+    const stepCard = document.getElementById('stepCard');
+    const layerCams = document.getElementById('layer-cams');
+    const layerC1 = document.getElementById('layer-cable1');
+    const layerC2 = document.getElementById('layer-cable2');
+    const layerMain = document.getElementById('layer-main');
+    const pathC1 = document.getElementById('path-cable1');
+    const pathC2 = document.getElementById('path-cable2');
+    const pathMain = document.getElementById('path-main');
+    const badgesC1 = document.querySelectorAll('.badge-c1');
+    const badgesC2 = document.querySelectorAll('.badge-c2');
+
+    function setLayer(el, active) {
+      el.classList.toggle('layer-normal', active);
+      el.classList.toggle('layer-dim', !active);
+    }
+
+    function renderStep(step) {
+      buttons.forEach(btn => {
+        btn.setAttribute('data-active', btn.dataset.step === step ? 'true' : 'false');
+      });
+
+      const data = STEPS[step];
+      stepCard.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${data.badgeClass}">${data.badge}</span>
+        </div>
+        <h3 class="text-base font-bold leading-snug">${data.title}</h3>
+        <ul class="space-y-2 text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">
+          ${data.bullets.map(b => `<li class="flex gap-2"><span class="text-[var(--muted-foreground)] select-none">•</span><span>${b}</span></li>`).join('')}
+        </ul>
+        <div class="pt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+          💡 ${data.tip}
+        </div>
+      `;
+
+      pathC1.classList.remove('flow-active');
+      pathC2.classList.remove('flow-active');
+      pathMain.classList.remove('flow-active');
+      badgesC1.forEach(b => b.setAttribute('opacity', '0'));
+      badgesC2.forEach(b => b.setAttribute('opacity', '0'));
+
+      if (step === 'all') {
+        setLayer(layerCams, true);
+        setLayer(layerC1, true);
+        setLayer(layerC2, true);
+        setLayer(layerMain, true);
+      } else if (step === '1') {
+        setLayer(layerCams, true);
+        setLayer(layerC1, false);
+        setLayer(layerC2, false);
+        setLayer(layerMain, false);
+      } else if (step === '2') {
+        setLayer(layerCams, true);
+        setLayer(layerC1, true);
+        setLayer(layerC2, false);
+        setLayer(layerMain, false);
+        pathC1.classList.add('flow-active');
+        badgesC1.forEach(b => b.setAttribute('opacity', '1'));
+      } else if (step === '3') {
+        setLayer(layerCams, true);
+        setLayer(layerC1, false);
+        setLayer(layerC2, true);
+        setLayer(layerMain, false);
+        pathC2.classList.add('flow-active');
+        badgesC2.forEach(b => b.setAttribute('opacity', '1'));
+      } else if (step === '4') {
+        setLayer(layerCams, true);
+        setLayer(layerC1, false);
+        setLayer(layerC2, false);
+        setLayer(layerMain, true);
+        pathMain.classList.add('flow-active');
+      }
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => renderStep(btn.dataset.step));
+    });
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    renderStep('all');
+  </script>
+</body>
+</html>
